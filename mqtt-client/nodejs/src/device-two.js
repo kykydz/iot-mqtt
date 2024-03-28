@@ -1,29 +1,31 @@
 const mqtt = require('mqtt');
+const { DEV_2_PASSWORD } = require('../config/environment');
 
 const protocol = 'mqtt';
 const host = 'localhost';
 const port = '1883';
-const clientId = `simulated-pub-soc-1`;
-
+const clientId = `simulated-pub-soc-2`;
 const connectUrl = `${protocol}://${host}:${port}`;
+
+const NAME = 'DEVICE_2';
+const subscribedTopic = '/devices/soc2';
+const publishedTopic = '/devices/soc1';
 
 const client = mqtt.connect(connectUrl, {
     clientId,
     clean: true,
     connectTimeout: 4000,
-    username: 'emqx',
-    password: 'public',
+    username: NAME,
+    password: DEV_2_PASSWORD,
     reconnectPeriod: 1000,
 });
-
-const NAME = 'DEVICE_1';
-const subscribedTopic = '/devices/soc1';
-const publishedTopic = '/devices/soc2';
   
 client.on('connect', () => {
     console.log('Connected ' + NAME);
     
-    client.subscribe([subscribedTopic], () => {
+    client.subscribe([subscribedTopic], {
+        qos: 0
+    }, () => {
         console.log(`Subscribe to topic '${subscribedTopic}'`)
     });
 
