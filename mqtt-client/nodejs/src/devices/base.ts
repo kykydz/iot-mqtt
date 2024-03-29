@@ -3,17 +3,16 @@ import { DEFAULT_OPTION } from '../../config/clients';
 import { IPublishedMessage } from '../interface';
 
 export interface IConnectionConfig extends IClientOptions {
-    url: string;
+    url?: string;
     username?: string;
     password?: string;
 }
 
 export interface IClientConfig extends IConnectionConfig {
     clientId: string;
-    subscribedTopic: string;
-    publishedTopic?: string;
-    publishMessage?: IPublishedMessage;
+    subscribedTopic: string[];
     messageHandler?: (topic: string, payload: JSON) => Promise<void>;
+    handler?: () => Promise<void>;
 }
 
 interface IBaseMQTTClient {
@@ -26,6 +25,10 @@ export class BaseMQTTClient implements IBaseMQTTClient {
     constructor(config: IClientConfig) {
         this.config = config;
 
+        this.config.username = this.config.username || DEFAULT_OPTION.USERNAME;
+        this.config.password = this.config.password || DEFAULT_OPTION.PASSWORD;
+
+        this.config.url = this.config.url || DEFAULT_OPTION.BROKER_URL;
         this.config.clean = config.clean || true;
         this.config.connectTimeout =
             config.connectTimeout || DEFAULT_OPTION.CONNECTION_TIMEOUT;
@@ -33,8 +36,6 @@ export class BaseMQTTClient implements IBaseMQTTClient {
             config.reconnectPeriod || DEFAULT_OPTION.RECONNECT_PERIOD;
 
         this.config.clientId = config.clientId || DEFAULT_OPTION.DEVICE_ID;
-
-        this.config.messageHandler = config.messageHandler;
     }
 
     private async _init(): Promise<MqttClient> {
@@ -92,7 +93,7 @@ export class BaseMQTTClient implements IBaseMQTTClient {
         console.log(`Subscribed to topic '${subscribedTopic}' for client ${clientId}`);
     }
 
-    public async pubishTopic(client: MqttClient, publishMessage: IPublishedMessage) {
+    public async pubishMessage(client: MqttClient, publishMessage: IPublishedMessage) {
         const { clientId } = this.config;
 
         if (publishMessage) {
@@ -103,6 +104,10 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 
     public async messageHandler(topic: string, payload: JSON): Promise<void> {
         return await this.config.messageHandler(topic, payload);
+    }
+
+    public async handlerFunc(): Promise<void> {
+        return this.config.handler();
     }
 
     public async delay(milisecond: number): Promise<void> {

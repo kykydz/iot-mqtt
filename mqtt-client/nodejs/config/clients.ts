@@ -11,6 +11,9 @@ export const DEFAULT_OPTION = {
 
 	DEVICE_ID: uuid(),
 
+	USERNAME: process.env.USERNAME,
+	PASSWORD: process.env.PASSWORD,
+
 	// TODO: give description for clean
 	CLEAN: true,
 };

@@ -1,12 +1,10 @@
-// Define connection options interface
-export interface IBaseMqttClientOptions {
-	PROTOCOL: string;
-	HOST: string;
-	PORT: number;
-	BROKER_URL: string;
+export interface IPublishedMessage {
+	payload: Record<string, any>;
+	topic: string;
+	deviceId: string;
+	qosOpt?: Record<string, any>;
 }
 
-export interface IPublishedMessage {
-	temp: number;
-	device_id: string;
+export interface IDevice {
+	run(): Promise<void>;
 }

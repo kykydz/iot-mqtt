@@ -1,15 +1,15 @@
 import { MqttClient } from 'mqtt/*';
 import { BaseMQTTClient, IClientConfig } from '../base';
+import { CONTROLLER, SENSOR } from '../config';
 
-export class LightSensor extends BaseMQTTClient {
+export class LightSensor extends BaseMQTTClient implements IDevice {
 	constructor(config: IClientConfig) {
 		super(config);
+		this.config.handler = this.main;
+		this.config.messageHandler = this.messageHandler;
 	}
 
-	public async run() {
-		// assign message handler;
-		this.config.messageHandler = this.messageHandler;
-
+	public async main(): Promise<void> {
 		// connect to config
 		const client = await this.createMqttClient();
 
@@ -25,7 +25,7 @@ export class LightSensor extends BaseMQTTClient {
 	}
 
 	private async gatherSensorData(client: MqttClient): Promise<never> {
-		const { clientId, publishedTopic } = this.config;
+		const { clientId } = this.config;
 
 		// publish data every second
 		while (true) {
@@ -37,10 +37,10 @@ export class LightSensor extends BaseMQTTClient {
 				timeStamp
 			};
 
-			await this.pubishTopic(client, {
+			await this.pubishMessage(client, {
 				deviceId: clientId,
 				payload,
-				topic: publishedTopic
+				topic: CONTROLLER.RASPI_1.PUBLISH_TOPIC
 			});
 			await this.delay(3000);
 		}
