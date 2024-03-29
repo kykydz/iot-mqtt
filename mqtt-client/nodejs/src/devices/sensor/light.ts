@@ -1,61 +1,48 @@
-import * as mqtt from 'mqtt';
-import { promisify } from 'util'; // For promisifying callback-based functions
-import { IClientConfig, MqttConfiguration } from '../../../config/clients';
+import { MqttClient } from 'mqtt/*';
+import { BaseMQTTClient, IClientConfig } from '../base';
 
-interface IMQTTClient {}
-
-export class MQTTClient {
-	private config: IClientConfig;
-
+export class LightSensor extends BaseMQTTClient {
 	constructor(config: IClientConfig) {
-		this.config = new MqttConfiguration(config).getConfig();
-	}
-}
-
-async function createMqttClient(config: IClientConfig): Promise<mqtt.Client> {
-	const connectUrl = config.url;
-	const options: MqttClientOptions = {
-		clientId: config.clientId,
-		clean: true,
-		connectTimeout: 4000,
-		username: config.username,
-		password: config.password,
-		reconnectPeriod: 1000,
-	};
-	const;
-
-	const client = await mqtt.connectAsync(connectUrl, options);
-	console.log(`Connected ${config.clientId}`);
-
-	await client.subscribeAsync([config.subscribedTopic], { qos: 2 });
-	console.log(
-		`Subscribed to topic '${config.subscribedTopic}' for client ${config.clientId}`
-	);
-
-	if (config.publishMessage) {
-		await client.publishAsync(
-			config.publishedTopic,
-			JSON.stringify(config.publishMessage),
-			{ qos: 0, retain: false }
-		);
-		console.log(`${config.clientId} - Topic is published`);
+		super(config);
 	}
 
-	client.on('error', (error) => {
-		console.error(`MQTT Error for ${config.clientId}:`, error);
-	});
+	public async run() {
+		// assign message handler;
+		this.config.messageHandler = this.messageHandler;
 
-	client.on('message', (topic: string, payload: Buffer) => {
-		if (config.onMessage) {
-			config.onMessage(topic, payload);
-		} else {
-			console.log(
-				`Received Message for ${config.clientId}:`,
-				topic,
-				payload.toString()
-			);
+		// connect to config
+		const client = await this.createMqttClient();
+
+		// subscribe to topic
+		await this.subscribeTopic(client);
+
+		// do something for sensor infinite
+		await this.gatherSensorData(client);
+	}
+
+	public static async messageHandler(topic: string, payload: string): Promise<void> {
+		console.log(`Client 1 - Received message on ${topic}:`, payload.toString());
+	}
+
+	private async gatherSensorData(client: MqttClient): Promise<never> {
+		const { clientId, publishedTopic } = this.config;
+
+		// publish data every second
+		while (true) {
+			// this just random number simulate lux
+			const luminousity = Math.floor(Math.random() * 256);
+			const timeStamp = new Date().toISOString();
+			const payload = {
+				luminousity,
+				timeStamp
+			};
+
+			await this.pubishTopic(client, {
+				deviceId: clientId,
+				payload,
+				topic: publishedTopic
+			});
+			await this.delay(3000);
 		}
-	});
-
-	return client;
+	}
 }

@@ -13,7 +13,7 @@ export interface IClientConfig extends IConnectionConfig {
     subscribedTopic: string;
     publishedTopic?: string;
     publishMessage?: IPublishedMessage;
-    messageHandler?: (topic: string, payload: JSON) => void;
+    messageHandler?: (topic: string, payload: JSON) => Promise<void>;
 }
 
 interface IBaseMQTTClient {
@@ -92,16 +92,22 @@ export class BaseMQTTClient implements IBaseMQTTClient {
         console.log(`Subscribed to topic '${subscribedTopic}' for client ${clientId}`);
     }
 
-    public async pubishTopic(client: MqttClient, publishMessage: IPublishedMessage, publishedTopic: string) {
+    public async pubishTopic(client: MqttClient, publishMessage: IPublishedMessage) {
         const { clientId } = this.config;
 
         if (publishMessage) {
-            await client.publishAsync(publishedTopic, JSON.stringify(publishMessage), { qos: 0, retain: false });
+            await client.publishAsync(publishMessage.topic, JSON.stringify(publishMessage), { qos: 0, retain: false });
             console.log(`${clientId} - Topic is published`);
         }
     }
 
-    public async messageHandler(topic: string, payload: JSON) {
+    public async messageHandler(topic: string, payload: JSON): Promise<void> {
         return await this.config.messageHandler(topic, payload);
+    }
+
+    public async delay(milisecond: number): Promise<void> {
+        return new Promise(resolve => {
+            setTimeout(resolve, milisecond)
+        });
     }
 }
