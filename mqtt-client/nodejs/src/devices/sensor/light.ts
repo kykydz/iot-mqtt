@@ -2,7 +2,7 @@ import { MqttClient } from 'mqtt/*';
 import { BaseMQTTClient, IClientConfig } from '../base';
 import { CONTROLLER, SENSOR } from '../config';
 
-export class LightSensor extends BaseMQTTClient implements IDevice {
+export class LightSensor extends BaseMQTTClient {
 	constructor(config: IClientConfig) {
 		super(config);
 		this.config.handler = this.main;
