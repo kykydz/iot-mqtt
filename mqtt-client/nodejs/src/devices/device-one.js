@@ -1,5 +1,5 @@
 const mqtt = require('mqtt');
-const { DEV_1_PASSWORD } = require('../config/environment');
+const { DEV_1_PASSWORD } = require('../../config/environment');
 
 const protocol = 'mqtt';
 const host = 'localhost';
