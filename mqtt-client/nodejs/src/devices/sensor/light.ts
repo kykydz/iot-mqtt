@@ -1,48 +1,54 @@
 import { MqttClient } from 'mqtt/*';
+import { IDeviceHandler } from '../../interface';
 import { BaseMQTTClient, IClientConfig } from '../base';
-import { CONTROLLER, SENSOR } from '../config';
 
-export class LightSensor extends BaseMQTTClient {
+export class LightSensor implements IDeviceHandler {
+	private config: IClientConfig;
+	private baseClient: BaseMQTTClient;
+
 	constructor(config: IClientConfig) {
-		super(config);
-		this.config.handler = this.main;
-		this.config.messageHandler = this.messageHandler;
+		this.baseClient = new BaseMQTTClient({
+			...config,
+			handler: this.handler,
+			messageHandler: this.messageHandler
+		});
+		this.config = this.baseClient.getConfig();
 	}
 
-	public async main(): Promise<void> {
+	public async handler(): Promise<void> {
+		console.log('Starting Light Sensor Device');
 		// connect to config
-		const client = await this.createMqttClient();
+		const client = await this.baseClient.createMqttClient();
 
 		// subscribe to topic
-		await this.subscribeTopic(client);
+		await this.baseClient.subscribeTopic(client);
 
 		// do something for sensor infinite
 		await this.gatherSensorData(client);
 	}
 
-	public static async messageHandler(topic: string, payload: string): Promise<void> {
-		console.log(`Client 1 - Received message on ${topic}:`, payload.toString());
+	public async messageHandler(topic: string, payload: JSON): Promise<void> {
+		console.log(`Client 1 - Received message on ${topic}: ${payload}`);
 	}
 
 	private async gatherSensorData(client: MqttClient): Promise<never> {
-		const { clientId } = this.config;
+		const { clientId, publishedTopics } = this.config;
 
 		// publish data every second
 		while (true) {
 			// this just random number simulate lux
 			const luminousity = Math.floor(Math.random() * 256);
-			const timeStamp = new Date().toISOString();
 			const payload = {
 				luminousity,
-				timeStamp
+				timeStamp: new Date().toISOString()
 			};
 
-			await this.pubishMessage(client, {
+			await this.baseClient.pubishMessage(client, {
 				deviceId: clientId,
 				payload,
-				topic: CONTROLLER.RASPI_1.PUBLISH_TOPIC
+				topic: publishedTopics
 			});
-			await this.delay(3000);
+			await this.baseClient.delay(3000);
 		}
 	}
 }

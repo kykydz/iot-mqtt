@@ -1,10 +1,10 @@
-import { BaseMQTTClient } from './base';
+import { IDeviceHandler } from '../interface';
 import { LightSensor } from './sensor/light';
 
 export const CONTROLLER = {
     RASPI_1: {
-        PUBLISH_TOPIC: '/pub/controller/raspi/1',
-        SUBSCRIBE_TOPIC: '/pub/controller/raspi/1'
+        PUBLISH_TOPIC: '/pub/controller/data/processor',
+        SUBSCRIBE_TOPIC: '/sub/controller/raspi/1'
     }
 }
 
@@ -17,10 +17,13 @@ export const SENSOR = {
     }
 }
 
-export const devices: BaseMQTTClient[] = [
+export const devices: IDeviceHandler[] = [
     // ... Add more client configurations here
     new LightSensor({
         clientId: SENSOR.LIGHT.ID,
-        subscribedTopic: SENSOR.LIGHT.TOPIC_SUBSCRIPTIONS
+        subscribedTopics: SENSOR.LIGHT.TOPIC_SUBSCRIPTIONS,
+        publishedTopics: [
+            CONTROLLER.RASPI_1.PUBLISH_TOPIC
+        ]
     }),
 ];

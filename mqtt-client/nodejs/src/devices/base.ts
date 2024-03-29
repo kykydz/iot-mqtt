@@ -10,9 +10,10 @@ export interface IConnectionConfig extends IClientOptions {
 
 export interface IClientConfig extends IConnectionConfig {
     clientId: string;
-    subscribedTopic: string[];
+    subscribedTopics?: string[];
+    publishedTopics?: string[];
     messageHandler?: (topic: string, payload: JSON) => Promise<void>;
-    handler?: () => Promise<void>;
+    handler?: () => Promise<void> | any;
 }
 
 interface IBaseMQTTClient {
@@ -23,20 +24,25 @@ export class BaseMQTTClient implements IBaseMQTTClient {
     protected config: IClientConfig;
 
     constructor(config: IClientConfig) {
-        this.config = config;
-
-        this.config.username = this.config.username || DEFAULT_OPTION.USERNAME;
-        this.config.password = this.config.password || DEFAULT_OPTION.PASSWORD;
-
-        this.config.url = this.config.url || DEFAULT_OPTION.BROKER_URL;
-        this.config.clean = config.clean || true;
-        this.config.connectTimeout =
-            config.connectTimeout || DEFAULT_OPTION.CONNECTION_TIMEOUT;
-        this.config.reconnectPeriod =
-            config.reconnectPeriod || DEFAULT_OPTION.RECONNECT_PERIOD;
-
-        this.config.clientId = config.clientId || DEFAULT_OPTION.DEVICE_ID;
+        this.config = {
+            username: config.username ?? DEFAULT_OPTION.USERNAME,
+            password: config.password ?? DEFAULT_OPTION.PASSWORD,
+            url: config.url ?? DEFAULT_OPTION.BROKER_URL,
+            clean: config.clean ?? true,
+            connectTimeout: config.connectTimeout ?? DEFAULT_OPTION.CONNECTION_TIMEOUT,
+            reconnectPeriod: config.reconnectPeriod ?? DEFAULT_OPTION.RECONNECT_PERIOD,
+            clientId: config.clientId ?? DEFAULT_OPTION.DEVICE_ID,
+            publishedTopics: config.publishedTopics,
+            subscribedTopics: config.subscribedTopics,
+            handler: config.handler,
+            messageHandler: config.messageHandler
+        };
     }
+
+    public getConfig(): IClientConfig {
+        return this.config;
+    }
+
 
     private async _init(): Promise<MqttClient> {
         const { url, clientId, clean, connectTimeout, username, password, reconnectPeriod
@@ -62,6 +68,7 @@ export class BaseMQTTClient implements IBaseMQTTClient {
     }
 
     public async createMqttClient(): Promise<MqttClient> {
+        console.log('creating client');
         const { clientId, messageHandler } = this.config;
 
         const client = await this._init();
@@ -87,19 +94,36 @@ export class BaseMQTTClient implements IBaseMQTTClient {
     }
 
     public async subscribeTopic(client: MqttClient) {
-        const { clientId, subscribedTopic } = this.config;
+        const { clientId, subscribedTopics } = this.config;
 
-        await client.subscribeAsync(subscribedTopic, { qos: 2 });
-        console.log(`Subscribed to topic '${subscribedTopic}' for client ${clientId}`);
+        try {
+            await client.subscribeAsync(subscribedTopics, { qos: 2 });
+            console.log(`Subscribed to topic '${subscribedTopics}' for client ${clientId}`);
+        } catch (error) {
+            console.log(`Unable to subscribe to : ${subscribedTopics}`);
+            throw error;
+        }
     }
 
     public async pubishMessage(client: MqttClient, publishMessage: IPublishedMessage) {
-        const { clientId } = this.config;
+        const { clientId, publishedTopics } = this.config;
 
-        if (publishMessage) {
-            await client.publishAsync(publishMessage.topic, JSON.stringify(publishMessage), { qos: 0, retain: false });
-            console.log(`${clientId} - Topic is published`);
+        try {
+            if (publishMessage) {
+                for (const publishedTopic of publishedTopics) {
+                    await client.publishAsync(
+                        publishedTopic,
+                        JSON.stringify(publishMessage.payload),
+                        { qos: 0, retain: false }
+                    );
+                    console.log(`${clientId} - Topic is published`);
+                }
+            }
+        } catch (error) {
+            console.log(`Unable to publish : ${publishMessage}`);
+            throw error;
         }
+
     }
 
     public async messageHandler(topic: string, payload: JSON): Promise<void> {
@@ -107,7 +131,7 @@ export class BaseMQTTClient implements IBaseMQTTClient {
     }
 
     public async handlerFunc(): Promise<void> {
-        return this.config.handler();
+        return await this.config.handler();
     }
 
     public async delay(milisecond: number): Promise<void> {
