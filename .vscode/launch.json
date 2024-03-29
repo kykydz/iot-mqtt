@@ -5,12 +5,33 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Node.js - Debug Current File",
+            "name": "[JS] Node.js - Debug Current File",
             "type": "node",
             "request": "launch",
-            "cwd":"${workspaceFolder}/mqtt-client/nodejs",
+            "cwd": "${workspaceFolder}/mqtt-client/nodejs",
             "envFile": "${workspaceFolder}/mqtt-client/nodejs/.env",
             "program": "${file}"
+        },
+        {
+            "name": "[TS] Debug Client",
+            "type": "node",
+            "request": "launch",
+            "args": [
+                "${workspaceRoot}/mqtt-client/nodejs/src/app.ts"
+            ],
+            "runtimeArgs": [
+                "--nolazy",
+                "-r",
+                "ts-node/register"
+            ],
+            "cwd": "${workspaceRoot}/mqtt-client/nodejs",
+            "protocol": "inspector",
+            "internalConsoleOptions": "openOnSessionStart",
+            "outputCapture": "std",
+            "env": {
+                "TS_NODE_PROJECT": "${workspaceFolder}/mqtt-client/nodejs/tsconfig.json"
+            },
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }

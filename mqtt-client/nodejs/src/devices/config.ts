@@ -1,4 +1,3 @@
-import { IDevice } from '../interface';
 import { BaseMQTTClient } from './base';
 import { LightSensor } from './sensor/light';
 
