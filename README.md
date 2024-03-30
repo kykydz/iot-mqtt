@@ -4,6 +4,10 @@ This project simulates an Internet of Things (IoT) home system using MQTT as the
 
 This repository contains the source code for some programming language simulation of an IoT home system. The simulation utilizes MQTT for communication between devices, mimicking real-world interactions within a smart home environment. Docker containers are employed to package the application and its dependencies, ensuring a consistent and isolated environment across different systems.
 
+## **System Architecture**
+
+![sys arch](https://github.com/kykydz/iot-mqtt/blob/main/docs/system-architecture.png)
+
 ## **Requirements**
 To run this project, you will need the following:
 
