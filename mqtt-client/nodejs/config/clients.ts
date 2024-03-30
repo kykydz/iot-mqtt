@@ -1,6 +1,5 @@
 import { uuid } from 'uuidv4';
 
-
 export const DEFAULT_OPTION = {
 	PROTOCOL: 'mqtt',
 	HOST: process.env.MQTT_HOST || 'localhost',
@@ -16,4 +15,18 @@ export const DEFAULT_OPTION = {
 
 	// TODO: give description for clean
 	CLEAN: true,
+};
+
+export const CONTROLLER = {
+	RASPI_1: {
+		PUBLISH_TOPIC: '/pub/controller/data/processor',
+		SUBSCRIBE_TOPIC: '/sub/controller/raspi/1',
+	},
+};
+
+export const SENSOR = {
+	LIGHT: {
+		ID: 'SIMULATED-LIGHT-SENSOR-1',
+		TOPIC_SUBSCRIPTIONS: [CONTROLLER.RASPI_1.SUBSCRIBE_TOPIC],
+	},
 };
