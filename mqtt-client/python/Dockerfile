@@ -1,17 +1,17 @@
-# Use an official Python runtime version 3.12-slim as the base image
+# Gunakan gambar Python resmi versi 3.12-slim sebagai gambar dasar
 FROM python:3.12-slim
 
-# Set the working directory in the container to /app
+# Set direktori kerja di dalam kontainer sebagai /app
 WORKDIR /app
 
-# Copy the Python file (client.py) into the container at /app
+# Salin file Python (client.py) ke dalam kontainer di direktori /app
 COPY client.py /app
 
-# Copy the requirements.txt file into the container at /app
+# Salin file requirement.txt ke dalam kontainer di direktori /app
 COPY requirement.txt /app
 
-# Install all the required packages listed in requirements.txt
+# Instal semua paket yang diperlukan yang tercantum dalam requirement.txt
 RUN pip install --no-cache-dir -r requirement.txt
 
-# Run client.py when the container is launched
-CMD ["python", "client.py"]
+# Jalankan client.py saat kontainer diluncurkan menggunakan python3
+CMD ["python3", "client.py"]
