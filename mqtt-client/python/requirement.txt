@@ -6,7 +6,7 @@ frozenlist==1.4.1
 hbmqtt==0.9.6
 idna==3.6
 multidict==6.0.5
-paho-mqtt==2.0.0
+paho-mqtt==1.5.1
 passlib==1.7.4
 PyYAML==6.0.1
 six==1.16.0

@@ -32,7 +32,8 @@ def simulate_sensor_data():
         time.sleep(3)
 
 # Create MQTT client instance
-client = mqtt.Client(client_id=SENSOR_ID, callback_api_version=True)
+client = mqtt.Client(client_id=SENSOR_ID)
+
 
 # Set callback functions
 client.on_connect = on_connect
