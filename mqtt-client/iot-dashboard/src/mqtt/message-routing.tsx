@@ -1,30 +1,32 @@
 import mqtt from 'mqtt/*';
 import React, { useEffect, useState } from 'react';
-import { ISensorData, onMqttConnectedHandler } from './index';
+import { onMqttConnectedHandler } from './index';
 import LightSensor from '../components/sensors/light';
 import { Col, Row } from 'react-bootstrap';
+import { IPayload } from './default.interface';
+import { CLIENT_DEFINITION } from './config';
 
 interface IClientProps {
 	mqttClient: mqtt.MqttClient;
 }
+
+const { SENSOR } = CLIENT_DEFINITION;
 
 const MessageRouting: React.FC<IClientProps> = ({ mqttClient }) => {
 	const [lightSensorData, setLightSensorData] = useState<
 		Record<string, any> | undefined
 	>(undefined);
 
-	const messageHandlerFunc = (topic: string, payload: ISensorData) => {
+	const messageHandlerFunc = (topic: string, payload: IPayload) => {
 		console.log('receive message: ', payload.toString());
 
 		switch (payload.type) {
-			case 'light':
+			case SENSOR.LIGHT.CONTENT_TYPE:
 				setLightSensorData({
-					luminousity: payload.data,
 					...payload,
 				});
 				break;
 			default:
-				setLightSensorData({});
 				break;
 		}
 	};

@@ -1,30 +1,16 @@
 import mqtt from 'mqtt';
+import { CLIENT_DEFINITION, MQTT_ROUTE_CONFIG } from './config';
+import { IPayload } from './default.interface';
 
-export interface ISensorData {
-	type?: string;
-	data?: number;
-	timeStamp?: string;
-}
-export interface IPayload {
-	topic?: string;
-	payload?: ISensorData;
-}
+const { DASHBOARD } = CLIENT_DEFINITION;
 interface IMssgHandlerFunc {
-	(topic: string, payload: ISensorData): void;
+	(topic: string, payload: IPayload): void;
 }
-
-// IMPORTANT please only copy paste from "mqtt-client/mqtt-topic-route.json"
-export const MQTT_ROUTE_CONFIG = {
-	URL: 'mqtt://localhost:1883',
-	ID: 'DASHBOARD-VIEW-CONTROL',
-	PUBLISHES: ['/controller/dashboard/sensor/light'],
-	SUBSCRIBES: ['/controller/dashboard/actuator/lamp'],
-};
 
 export const mqttConnect = (): mqtt.MqttClient => {
 	const client = mqtt.connect(MQTT_ROUTE_CONFIG.URL, {
 		protocol: 'mqtt',
-		clientId: MQTT_ROUTE_CONFIG.ID,
+		clientId: DASHBOARD.ID,
 	});
 
 	return client;
@@ -34,8 +20,6 @@ export const onMqttConnectedHandler = (
 	client: mqtt.MqttClient,
 	mssgHandlerFunc: IMssgHandlerFunc
 ) => {
-	console.log({ client });
-
 	client.on('connect', () => {
 		console.log('Connected to MQTT Broker');
 		subscribeToTopic(client, mssgHandlerFunc);
@@ -50,7 +34,7 @@ export const subscribeToTopic = (
 	client: mqtt.MqttClient,
 	mssgHandlerFunc: IMssgHandlerFunc
 ) => {
-	MQTT_ROUTE_CONFIG.SUBSCRIBES.forEach((topic) => {
+	DASHBOARD.SUBSCRIBES.forEach((topic) => {
 		client.subscribe(topic);
 		console.log('subscribed to topic ', topic);
 	});
@@ -62,7 +46,7 @@ export const subscribeToTopic = (
 
 export const publishToTopic = (client: mqtt.MqttClient, message: object) => {
 	const payload = JSON.stringify(message);
-	MQTT_ROUTE_CONFIG.PUBLISHES.forEach((topic) => {
+	DASHBOARD.PUBLISHES.forEach((topic) => {
 		client.publish(topic, payload);
 		console.log('published to topic ', topic);
 	});
