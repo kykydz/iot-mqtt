@@ -1,4 +1,12 @@
 import { uuid } from 'uuidv4';
+import * as fs from 'fs';
+import { IClientDefinition } from '../src/interface';
+
+export const CLIENT_DEFINITION = JSON.parse(
+	fs.readFileSync('../../mqtt-client/client-definition.json', {
+		encoding: 'utf-8',
+	})
+) as IClientDefinition;
 
 export const DEFAULT_OPTION = {
 	PROTOCOL: 'mqtt',
@@ -17,16 +25,6 @@ export const DEFAULT_OPTION = {
 	CLEAN: true,
 };
 
-export const CONTROLLER = {
-	RASPI_1: {
-		PUBLISH_TOPIC: '/pub/controller/data/processor',
-		SUBSCRIBE_TOPIC: '/sub/controller/raspi/1',
-	},
-};
-
-export const SENSOR = {
-	LIGHT: {
-		ID: 'SIMULATED-LIGHT-SENSOR-1',
-		TOPIC_SUBSCRIPTIONS: [CONTROLLER.RASPI_1.SUBSCRIBE_TOPIC],
-	},
+export const REGISTERED_DEVICE = {
+	SIMULATED_LIGHT_SENSOR_1: 'SIMULATED_LIGHT_SENSOR_1',
 };

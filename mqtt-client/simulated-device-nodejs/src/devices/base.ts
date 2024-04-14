@@ -1,6 +1,8 @@
 import { connectAsync, MqttClient, IClientOptions } from 'mqtt';
-import { DEFAULT_OPTION } from '../../config/clients';
-import { IPublishedMessage } from '../interface';
+import { DEFAULT_OPTION, CLIENT_DEFINITION } from '../../config/clients';
+import { IPayload, IPublishedMessage } from '../interface';
+
+const { MESSAGE_PAYLOAD_CONVENTION } = CLIENT_DEFINITION;
 
 export interface IConnectionConfig extends IClientOptions {
 	url?: string;
@@ -110,6 +112,11 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 	public async subscribeTopic(client: MqttClient) {
 		const { clientId, subscribedTopics } = this.config;
 
+		if (subscribedTopics.length < 1) {
+			console.log('Nothing to be subscribed for. All good.');
+			return;
+		}
+
 		try {
 			await client.subscribeAsync(subscribedTopics, { qos: 2 });
 			console.log(
@@ -130,12 +137,21 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 		try {
 			if (publishMessage) {
 				for (const publishedTopic of publishedTopics) {
-					const stringPayload = JSON.stringify(publishMessage.payload);
+					const cleanPayload = this.messageBuilder({
+						clientId,
+						type: publishMessage.payload.type,
+						value: publishMessage.payload.value,
+						timestamp: publishMessage.payload.timestamp,
+					});
+
+					const stringPayload = JSON.stringify(cleanPayload);
 					await client.publishAsync(publishedTopic, stringPayload, {
 						qos: 0,
 						retain: false,
 					});
-					console.log(`${clientId} - Topic is published: ${stringPayload}`);
+					console.log(
+						`${clientId} - Topic is published to "${publishedTopic}": ${stringPayload}`
+					);
 				}
 			}
 		} catch (error) {
@@ -156,5 +172,14 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 		return new Promise((resolve) => {
 			setTimeout(resolve, milisecond);
 		});
+	}
+
+	public messageBuilder(payload: IPayload) {
+		return {
+			[MESSAGE_PAYLOAD_CONVENTION.CLIENT_ID]: payload.clientId,
+			[MESSAGE_PAYLOAD_CONVENTION.TYPE]: payload.type,
+			[MESSAGE_PAYLOAD_CONVENTION.VALUE]: payload.value,
+			[MESSAGE_PAYLOAD_CONVENTION.TIMESTAMP]: payload.timestamp,
+		};
 	}
 }
