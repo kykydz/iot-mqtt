@@ -1,20 +1,15 @@
 import React from 'react';
 import '../../style/custom.css';
 import { formatISODate } from '../../utils/date-formatter';
+import { IPayload } from '../../mqtt/default.interface';
 
-const LightSensor: React.FC<any> = (sensorData) => {
-	console.log(
-		'this sensor date',
-		typeof sensorData.timeStamp,
-		sensorData.timeStamp
-	);
-
+const LightSensor: React.FC<any> = (sensorData: IPayload) => {
 	// logic do someting with data
 	let luxData = 'Waiting for sensor data...';
 	let timestamp = 'Waiting for sensor data...';
-	if (sensorData && typeof sensorData.timeStamp === 'string') {
-		luxData = (Number(sensorData.luminousity) / 2).toString(); // only dummy calculation
-		timestamp = formatISODate(sensorData.timeStamp);
+	if (sensorData && typeof sensorData.timestamp === 'string') {
+		luxData = sensorData.value.toString(); // only dummy calculation
+		timestamp = formatISODate(sensorData.timestamp);
 	}
 
 	return (
