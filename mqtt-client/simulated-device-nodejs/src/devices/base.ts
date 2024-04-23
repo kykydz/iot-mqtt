@@ -1,4 +1,4 @@
-import { connectAsync, MqttClient, IClientOptions } from 'mqtt';
+import mqtt, { connectAsync, MqttClient, IClientOptions } from 'mqtt';
 import { DEFAULT_OPTION, CLIENT_DEFINITION } from '../../config/clients';
 import { IPayload, IPublishedMessage } from '../interface';
 
@@ -14,8 +14,9 @@ export interface IClientConfig extends IConnectionConfig {
 	clientId: string;
 	subscribedTopics?: string[];
 	publishedTopics?: string[];
-	messageHandler?: (topic: string, payload: JSON) => Promise<void>;
+	messageHandler?: (topic: string, payload: IPayload) => Promise<void>;
 	handler?: () => Promise<void> | any;
+	client?: mqtt.MqttClient;
 }
 
 interface IBaseMQTTClient {
@@ -40,7 +41,12 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 			subscribedTopics: config.subscribedTopics,
 			handler: config.handler,
 			messageHandler: config.messageHandler,
+			client: null,
 		};
+	}
+
+	public setClient(client: mqtt.MqttClient) {
+		this.config.client = client;
 	}
 
 	public getConfig(): IClientConfig {
@@ -129,10 +135,12 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 	}
 
 	public async pubishMessage(
-		client: MqttClient,
-		publishMessage: IPublishedMessage
+		publishMessage: IPublishedMessage,
+		mqttClient?: MqttClient
 	) {
-		const { clientId, publishedTopics } = this.config;
+		const { clientId, publishedTopics, client } = this.config;
+
+		const availableClient = client ? client : mqttClient;
 
 		try {
 			if (publishMessage) {
@@ -145,7 +153,7 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 					});
 
 					const stringPayload = JSON.stringify(cleanPayload);
-					await client.publishAsync(publishedTopic, stringPayload, {
+					await availableClient.publishAsync(publishedTopic, stringPayload, {
 						qos: 0,
 						retain: false,
 					});
@@ -160,7 +168,7 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 		}
 	}
 
-	public async messageHandler(topic: string, payload: JSON): Promise<void> {
+	public async messageHandler(topic: string, payload: IPayload): Promise<void> {
 		return await this.config.messageHandler(topic, payload);
 	}
 

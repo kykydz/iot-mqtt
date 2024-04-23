@@ -30,7 +30,13 @@ interface Controller {
 interface Dashboard {
 	ID: string;
 	PUBLISHES: string[];
-	SUBSCRIBES: string[];
+	SUBSCRIBES: {
+		SENSOR: string;
+		ACTUATOR: {
+			LAMP: string;
+			AC: string;
+		};
+	};
 }
 
 export interface IMessage {
@@ -63,5 +69,5 @@ export interface IPublishedMessage {
 
 export interface IDeviceHandler {
 	handler(): Promise<void>;
-	messageHandler(topic: string, payload: JSON): Promise<void>;
+	messageHandler(topic: string, payload: IPayload): Promise<void>;
 }

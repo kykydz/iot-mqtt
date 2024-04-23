@@ -1,5 +1,5 @@
 import { MqttClient } from 'mqtt/*';
-import { IDeviceHandler, IMessage } from '../../interface';
+import { IDeviceHandler, IMessage, IPayload } from '../../interface';
 import { BaseMQTTClient, IClientConfig } from '../base';
 import { CLIENT_DEFINITION } from '../../../config/clients';
 
@@ -30,7 +30,7 @@ export class LightSensor implements IDeviceHandler {
 		await this.gatherSensorData(client);
 	}
 
-	public async messageHandler(topic: string, payload: JSON): Promise<void> {
+	public async messageHandler(topic: string, payload: IPayload): Promise<void> {
 		console.log(`Client 1 - Received message on ${topic}: ${payload}`);
 	}
 
@@ -41,15 +41,18 @@ export class LightSensor implements IDeviceHandler {
 		while (true) {
 			const lux = this.generateSimulatedSensorValue();
 
-			await this.baseClient.pubishMessage(client, {
-				payload: {
-					clientId,
-					type: SENSOR.LIGHT.CONTENT_TYPE,
-					timestamp: new Date().toISOString(),
-					value: lux,
+			await this.baseClient.pubishMessage(
+				{
+					payload: {
+						clientId,
+						type: SENSOR.LIGHT.CONTENT_TYPE,
+						timestamp: new Date().toISOString(),
+						value: lux,
+					},
+					topic: publishedTopics,
 				},
-				topic: publishedTopics,
-			});
+				client
+			);
 			await this.baseClient.delay(3000);
 		}
 	}

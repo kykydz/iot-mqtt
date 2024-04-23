@@ -2,11 +2,7 @@
 	"CONTROLLER": {
 		"ID": "CONTROLLER-SVC",
 		"INCOMING_MSG_TOPICS": ["/device/sensor/data"],
-		"OUTGOING_MSG_TOPICS": [
-			"/dashboard/sensor/data",
-			"/dashboard/simulated/actuator/lamp",
-			"/dashboard/simulated/actuator/ac"
-		]
+		"OUTGOING_MSG_TOPICS": ["/dashboard/simulated"]
 	},
 	"SENSOR": {
 		"LIGHT": {
@@ -50,11 +46,13 @@
 	"DASHBOARD": {
 		"ID": "DASHBOARD-VIEW-CONTROL",
 		"PUBLISHES": [],
-		"SUBSCRIBES": [
-			"/dashboard/sensor/data",
-			"/dashboard/simulated/actuator/lamp",
-			"/dashboard/simulated/actuator/ac"
-		]
+		"SUBSCRIBES": {
+			"SENSOR": "/dashboard/sensor/data",
+			"ACTUATOR": {
+				"LAMP": "/dashboard/simulated/actuator/lamp",
+				"AC": "/dashboard/simulated/actuator/ac"
+			}
+		}
 	},
 	"MESSAGE_PAYLOAD_CONVENTION": {
 		"TYPE": "type",
