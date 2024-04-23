@@ -28,6 +28,16 @@
 			"SUBSCRIBES": []
 		},
 		"TEMPERATURE": {
+			"METADATA": {
+				"MODEL": "LM35",
+				"REFERENCES": [],
+				"SIMULATED_RANGE_OUTPUT_CELCIUS": {
+					"COLD": [0, 15],
+					"NORMAL": [16, 30],
+					"HOT": [31, 50]
+				}
+			},
+			"CONTENT_TYPE": "TEMPERATURE",
 			"PUBLISHES": ["/device/sensor/data"],
 			"SUBSCRIBES": []
 		}
