@@ -1,0 +1,5 @@
+{
+    "python.analysis.extraPaths": [
+        "./mqtt-client/simulated-device-python/venv/lib/python3.9/site-packages"
+    ]
+}
