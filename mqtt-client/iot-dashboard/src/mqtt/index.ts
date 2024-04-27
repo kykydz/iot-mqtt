@@ -34,7 +34,7 @@ export const subscribeToTopic = (
 	client: mqtt.MqttClient,
 	mssgHandlerFunc: IMssgHandlerFunc
 ) => {
-	DASHBOARD.SUBSCRIBES.forEach((topic) => {
+	[DASHBOARD.SUBSCRIBES.SENSOR].forEach((topic) => {
 		client.subscribe(topic);
 		console.log('subscribed to topic ', topic);
 	});

@@ -10,7 +10,7 @@ interface IClientProps {
 	mqttClient: mqtt.MqttClient;
 }
 
-const { SENSOR } = CLIENT_DEFINITION;
+const { CONTROLLER, SENSOR } = CLIENT_DEFINITION;
 
 const MessageRouting: React.FC<IClientProps> = ({ mqttClient }) => {
 	const [lightSensorData, setLightSensorData] = useState<
@@ -20,12 +20,18 @@ const MessageRouting: React.FC<IClientProps> = ({ mqttClient }) => {
 	const messageHandlerFunc = (topic: string, payload: IPayload) => {
 		console.log('receive message: ', payload.toString());
 
-		switch (payload.type) {
-			case SENSOR.LIGHT.CONTENT_TYPE:
-				setLightSensorData({
-					...payload,
-				});
+		// Filter by topic, then filter by payload.type
+		switch (topic) {
+			case CONTROLLER.OUTGOING_MSG_TOPICS.SENSOR:
+				if (payload.type === SENSOR.LIGHT.CONTENT_TYPE) {
+					setLightSensorData({
+						...payload,
+					});
+				}
 				break;
+			// expect to not handle for demo
+			case CONTROLLER.OUTGOING_MSG_TOPICS.ACTUATOR.AC:
+			case CONTROLLER.OUTGOING_MSG_TOPICS.ACTUATOR.LAMP:
 			default:
 				break;
 		}
