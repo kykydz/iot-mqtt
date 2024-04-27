@@ -13,23 +13,23 @@
             "program": "${file}"
         },
         {
-            "name": "[TS] Debug Client",
+            "name": "[TS] Debug Controller",
             "type": "node",
             "request": "launch",
             "args": [
-                "${workspaceRoot}/mqtt-client/nodejs/src/app.ts"
+                "${workspaceRoot}/mqtt-client/simulated-device-nodejs/src/simulated-controller.app.ts"
             ],
             "runtimeArgs": [
                 "--nolazy",
                 "-r",
                 "ts-node/register"
             ],
-            "cwd": "${workspaceRoot}/mqtt-client/nodejs",
+            "cwd": "${workspaceRoot}/mqtt-client/simulated-device-nodejs",
             "protocol": "inspector",
             "internalConsoleOptions": "openOnSessionStart",
             "outputCapture": "std",
             "env": {
-                "TS_NODE_PROJECT": "${workspaceFolder}/mqtt-client/nodejs/tsconfig.json"
+                "TS_NODE_PROJECT": "${workspaceFolder}/mqtt-client/simulated-device-nodejs/tsconfig.json"
             },
             "envFile": "${workspaceFolder}/.env"
         }

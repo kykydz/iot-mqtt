@@ -1,36 +1,42 @@
-interface SensorMetadata {
+interface IDeviceMetadata {
 	MODEL: string;
 	REFERENCES: string[];
-	SIMULATED_RANGE_OUTPUT_LUX: {
+	SIMULATED_RANGE_OUTPUT: {
 		[key: string]: [number, number];
 	};
 }
 
-interface Sensor {
+interface IDevice {
 	[key: string]: {
-		METADATA?: SensorMetadata;
+		METADATA?: IDeviceMetadata;
 		PUBLISHES: string[];
 		SUBSCRIBES: string[];
 		CONTENT_TYPE: string;
 	};
 }
 
-interface Actuator {
-	[key: string]: {
-		SUBSCRIBES: string[];
-	};
-}
-
 interface Controller {
 	ID: string;
-	INCOMING_MSG_TOPICS: string[];
-	OUTGOING_MSG_TOPICS: string[];
+	INCOMING_MSG_TOPICS: {
+		SENSOR: string;
+		ACTUATOR: Record<string, string>;
+	};
+	OUTGOING_MSG_TOPICS: {
+		SENSOR: string;
+		ACTUATOR: Record<string, string>;
+	};
 }
 
 interface Dashboard {
 	ID: string;
 	PUBLISHES: string[];
-	SUBSCRIBES: string[];
+	SUBSCRIBES: {
+		SENSOR: string;
+		ACTUATOR: {
+			LAMP: string;
+			AC: string;
+		};
+	};
 }
 
 export interface IMessage {
@@ -42,8 +48,8 @@ export interface IMessage {
 
 export interface IClientDefinition {
 	CONTROLLER: Controller;
-	SENSOR: Sensor;
-	ACTUATOR: Actuator;
+	SENSOR: IDevice;
+	ACTUATOR: IDevice;
 	DASHBOARD: Dashboard;
 	MESSAGE_PAYLOAD_CONVENTION: IMessage;
 }
@@ -61,7 +67,7 @@ export interface IPublishedMessage {
 	qosOpt?: Record<string, any>;
 }
 
-export interface IDeviceHandler {
+export interface IHandler {
 	handler(): Promise<void>;
-	messageHandler(topic: string, payload: JSON): Promise<void>;
+	messageHandler(topic: string, payload: IPayload): Promise<void>;
 }

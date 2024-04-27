@@ -1,10 +1,10 @@
-import { CLIENT_DEFINITION, REGISTERED_DEVICE } from '../../config/clients';
-import { IDeviceHandler } from '../interface';
+import { CLIENT_DEFINITION, REGISTERED_DEVICE } from '../config/clients';
+import { IHandler } from '../interface';
 import { LightSensor } from './sensor/light';
 
 const { SENSOR } = CLIENT_DEFINITION;
 
-export const devices: IDeviceHandler[] = [
+export const devices: IHandler[] = [
 	// ... Add more client configurations here
 	new LightSensor({
 		clientId: REGISTERED_DEVICE.SIMULATED_LIGHT_SENSOR_1,

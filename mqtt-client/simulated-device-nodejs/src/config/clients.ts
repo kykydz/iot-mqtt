@@ -1,6 +1,6 @@
 import { uuid } from 'uuidv4';
 import * as fs from 'fs';
-import { IClientDefinition } from '../src/interface';
+import { IClientDefinition } from '../interface';
 
 export const CLIENT_DEFINITION = JSON.parse(
 	fs.readFileSync('../../mqtt-client/client-definition.json', {
@@ -12,7 +12,7 @@ export const DEFAULT_OPTION = {
 	PROTOCOL: 'mqtt',
 	HOST: process.env.MQTT_HOST || 'localhost',
 	PORT: Number(process.env.MQTT_PORT) || 1883,
-	BROKER_URL: process.env.BASE_URL || 'ws://localhost:1883',
+	BROKER_URL: process.env.BASE_URL || 'mqtt://localhost:1883',
 	CONNECTION_TIMEOUT: Number(process.env.CONNECTION_TIMEOUT) || 4000,
 	RECONNECT_PERIOD: Number(process.env.RECONNECT_PERIOD) || 1000,
 

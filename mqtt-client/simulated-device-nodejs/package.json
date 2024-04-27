@@ -4,7 +4,8 @@
 	"description": "",
 	"main": "app.js",
 	"scripts": {
-		"start": "npm run build && node build/src/app.js",
+		"start:sim-light-sensor": "npm run build && node build/simulated-sensor.app.js",
+		"start:controller": "npm run build && node build/simulated-controller.app.js",
 		"build": "tsc -p tsconfig.json"
 	},
 	"author": "",

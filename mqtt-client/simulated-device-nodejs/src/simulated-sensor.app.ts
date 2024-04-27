@@ -7,10 +7,10 @@ import { devices } from './devices/config';
 			clients.push(device.handler());
 		}
 
-		// run all client
+		// run simulated sensor to send data
 		await Promise.all(clients);
 
-		console.log('All clients created and connected');
+		console.log('All sensor clients created and connected');
 	} catch (error) {
 		console.log(error);
 	}
