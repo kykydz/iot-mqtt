@@ -1,6 +1,6 @@
 import { uuid } from 'uuidv4';
 import * as fs from 'fs';
-import { IClientDefinition } from '../src/interface';
+import { IClientDefinition } from '../interface';
 
 export const CLIENT_DEFINITION = JSON.parse(
 	fs.readFileSync('../../mqtt-client/client-definition.json', {

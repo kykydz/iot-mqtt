@@ -1,5 +1,5 @@
 import mqtt, { connectAsync, MqttClient, IClientOptions } from 'mqtt';
-import { DEFAULT_OPTION, CLIENT_DEFINITION } from '../../config/clients';
+import { DEFAULT_OPTION, CLIENT_DEFINITION } from '../config/clients';
 import { IPayload, IPublishedMessage } from '../interface';
 
 const { MESSAGE_PAYLOAD_CONVENTION } = CLIENT_DEFINITION;
@@ -17,6 +17,7 @@ export interface IClientConfig extends IConnectionConfig {
 	messageHandler?: (topic: string, payload: IPayload) => Promise<void>;
 	handler?: () => Promise<void> | any;
 	client?: mqtt.MqttClient;
+	baseClient?: any;
 }
 
 interface IBaseMQTTClient {
@@ -42,7 +43,17 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 			handler: config.handler,
 			messageHandler: config.messageHandler,
 			client: null,
+			baseClient: null,
 		};
+
+		console.log(this);
+	}
+
+	public setBaseClient(baseClient) {
+		this.config.baseClient = baseClient;
+	}
+	public getBaseClinet() {
+		return this.config.baseClient;
 	}
 
 	public setClient(client: mqtt.MqttClient) {
@@ -51,6 +62,10 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 
 	public getConfig(): IClientConfig {
 		return this.config;
+	}
+
+	public setConfig(config: IClientConfig) {
+		this.config = config;
 	}
 
 	private async _init(): Promise<MqttClient> {
@@ -142,9 +157,11 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 
 		const availableClient = client ? client : mqttClient;
 
+		const topics = publishedTopics ? publishedTopics : publishMessage.topic;
+
 		try {
 			if (publishMessage) {
-				for (const publishedTopic of publishedTopics) {
+				for (const publishedTopic of topics) {
 					const cleanPayload = this.messageBuilder({
 						clientId,
 						type: publishMessage.payload.type,

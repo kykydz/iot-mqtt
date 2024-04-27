@@ -1,11 +1,11 @@
 import { MqttClient } from 'mqtt/*';
-import { IDeviceHandler, IMessage, IPayload } from '../../interface';
+import { IHandler, IMessage, IPayload } from '../../interface';
 import { BaseMQTTClient, IClientConfig } from '../base';
-import { CLIENT_DEFINITION } from '../../../config/clients';
+import { CLIENT_DEFINITION } from '../../config/clients';
 
 const { SENSOR } = CLIENT_DEFINITION;
 
-export class LightSensor implements IDeviceHandler {
+export class LightSensor implements IHandler {
 	private config: IClientConfig;
 	private baseClient: BaseMQTTClient;
 
@@ -67,7 +67,7 @@ export class LightSensor implements IDeviceHandler {
 
 		// reference: https://www.biomaker.org/block-catalogue/2021/12/17/lux-light-sensor-bh1750
 		const DEFINED_SIMULATED_OUTPUT =
-			SENSOR.LIGHT.METADATA.SIMULATED_RANGE_OUTPUT_LUX;
+			SENSOR.LIGHT.METADATA.SIMULATED_RANGE_OUTPUT;
 		const keys = Object.keys(DEFINED_SIMULATED_OUTPUT);
 
 		// Randomly select a key

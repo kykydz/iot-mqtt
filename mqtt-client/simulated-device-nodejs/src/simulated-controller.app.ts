@@ -1,13 +1,13 @@
-import { devices } from './devices/config';
+import { controllers } from './controller/config';
 
 (async () => {
 	try {
 		const clients: Promise<void> | any[] = [];
-		for (const device of devices) {
-			clients.push(device.handler());
+		for (const controller of controllers) {
+			clients.push(controller.handler());
 		}
 
-		// run all client
+		// run controller client
 		await Promise.all(clients);
 
 		console.log('All clients created and connected');
