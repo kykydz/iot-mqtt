@@ -3,7 +3,7 @@ import paho.mqtt.client as mqtt
 
 MQTT_HOST = 'localhost'
 MQTT_PORT = 1883
-MQTT_TOPIC = '/pub/controller/data/processor'
+MQTT_TOPIC = '/device/sensor/data'
 SENSOR_ID = 'SIMULATED-TEMPERATURE-SENSOR-1'
 CLIENT_DEFINITION_PATH = '../client-definition.json'
 
@@ -12,7 +12,7 @@ def client_definition_load():
     try:
         with open(CLIENT_DEFINITION_PATH, "r") as file:
             data = json.load(file)
-        return data
+            return data
     except FileNotFoundError:
         print(f"File {CLIENT_DEFINITION_PATH} not found.")
         return None
@@ -33,7 +33,6 @@ def on_publish(client, userdata, mid):
 
 
 def connect_mqtt_client():
-    client_definition = client_definition_load()
     client_id = SENSOR_ID
 
     client = mqtt.Client(client_id)
