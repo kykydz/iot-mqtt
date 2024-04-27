@@ -1,16 +1,16 @@
-import { controllers } from './controller/config';
+import { devices } from './devices/config';
 
 (async () => {
 	try {
 		const clients: Promise<void> | any[] = [];
-		for (const controller of controllers) {
-			clients.push(controller.handler());
+		for (const device of devices) {
+			clients.push(device.handler());
 		}
 
 		// run simulated sensor to send data
 		await Promise.all(clients);
 
-		console.log('All clients created and connected');
+		console.log('All sensor clients created and connected');
 	} catch (error) {
 		console.log(error);
 	}

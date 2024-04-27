@@ -10,7 +10,7 @@ import { controllers } from './controller/config';
 		// run controller client
 		await Promise.all(clients);
 
-		console.log('All clients created and connected');
+		console.log('Controller is created');
 	} catch (error) {
 		console.log(error);
 	}

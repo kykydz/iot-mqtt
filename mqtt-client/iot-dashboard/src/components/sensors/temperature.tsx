@@ -1,34 +1,32 @@
 import React from 'react';
 import { formatISODate } from '../../utils/date-formatter';
+import { IPayload } from '../../mqtt/default.interface';
 
-interface TemperatureSensorProps {
-  temperatureData?: {
-    value?: number;
-    timeStamp?: string;
-  };
-}
+const TemperatureSensor: React.FC<any> = (temperatureData: IPayload) => {
+	let temperature = 'Waiting for sensor data...';
+	let timestamp = 'Waiting for sensor data...';
+	console.log('inside component sensor temperature');
 
-const TemperatureSensor: React.FC<TemperatureSensorProps> = ({ temperatureData }) => {
-  let temperature = 'Waiting for sensor data...';
-  let timestamp = 'Waiting for sensor data...';
+	if (temperatureData) {
+		console.log('inside if', temperatureData);
+		temperature = temperatureData.value.toString();
+		timestamp = temperatureData.timestamp
+			? formatISODate(temperatureData.timestamp)
+			: 'Timestamp not available';
+	}
 
-  if (temperatureData && typeof temperatureData.value === 'number') {
-    temperature = temperatureData.value.toString();
-    timestamp = temperatureData.timeStamp ? formatISODate(temperatureData.timeStamp) : 'Timestamp not available';
-  }
-
-  return (
-    <div className="card mb-3">
-      <div className="card-header text-white temperature-sensor-header-card">
-        Temperature Sensor
-      </div>
-      <div className="card-body">
-        <h5 className="card-title">{temperature}</h5>
-        <p className="card-text">Current temperature reading.</p>
-        <span className="card-date">{timestamp}</span>
-      </div>
-    </div>
-  );
+	return (
+		<div className="card mb-3">
+			<div className="card-header text-white temperature-sensor-header-card">
+				Temperature Sensor
+			</div>
+			<div className="card-body">
+				<h5 className="card-title">{temperature}</h5>
+				<p className="card-text">Current temperature reading.</p>
+				<span className="card-date">{timestamp}</span>
+			</div>
+		</div>
+	);
 };
 
 export default TemperatureSensor;

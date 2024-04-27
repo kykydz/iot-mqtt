@@ -83,5 +83,5 @@ export const CLIENT_DEFINITION = {
 
 // IMPORTANT please only copy paste from "mqtt-client/mqtt-topic-route.json"
 export const MQTT_ROUTE_CONFIG = {
-	URL: 'mqtt://localhost:1883',
+	URL: 'ws://localhost:9001',
 };

@@ -23,6 +23,7 @@ const MessageRouting: React.FC<IClientProps> = ({ mqttClient }) => {
 
 	const messageHandlerFunc = (topic: string, payload: IPayload) => {
 		console.log('receive message: ', payload.toString());
+		console.log('receive message: ', payload);
 
 		// Filter by topic, then filter by payload.type
 		switch (topic) {
@@ -32,8 +33,8 @@ const MessageRouting: React.FC<IClientProps> = ({ mqttClient }) => {
 						...payload,
 					});
 				} else if (payload.type === SENSOR.TEMPERATURE.CONTENT_TYPE) {
+					console.log('triggered sensor temperature');
 					setTemperatureSensorData({
-						temperature: payload.data,
 						...payload,
 					});
 				}
