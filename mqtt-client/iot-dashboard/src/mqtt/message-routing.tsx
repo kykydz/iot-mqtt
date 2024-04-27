@@ -1,19 +1,23 @@
-import mqtt from 'mqtt/*';
+import mqtt, { MqttClient } from 'mqtt';
 import React, { useEffect, useState } from 'react';
 import { onMqttConnectedHandler } from './index';
 import LightSensor from '../components/sensors/light';
+import TemperatureSensor from '../components/sensors/temperature';
 import { Col, Row } from 'react-bootstrap';
 import { IPayload } from './default.interface';
 import { CLIENT_DEFINITION } from './config';
 
 interface IClientProps {
-	mqttClient: mqtt.MqttClient;
+	mqttClient: MqttClient;
 }
 
-const { CONTROLLER, SENSOR } = CLIENT_DEFINITION;
+const { CONTROLLER, SENSOR, DASHBOARD } = CLIENT_DEFINITION;
 
 const MessageRouting: React.FC<IClientProps> = ({ mqttClient }) => {
 	const [lightSensorData, setLightSensorData] = useState<
+		Record<string, any> | undefined
+	>(undefined);
+	const [temperatureSensorData, setTemperatureSensorData] = useState<
 		Record<string, any> | undefined
 	>(undefined);
 
@@ -25,6 +29,11 @@ const MessageRouting: React.FC<IClientProps> = ({ mqttClient }) => {
 			case CONTROLLER.OUTGOING_MSG_TOPICS.SENSOR:
 				if (payload.type === SENSOR.LIGHT.CONTENT_TYPE) {
 					setLightSensorData({
+						...payload,
+					});
+				} else if (payload.type === SENSOR.TEMPERATURE.CONTENT_TYPE) {
+					setTemperatureSensorData({
+						temperature: payload.data,
 						...payload,
 					});
 				}
@@ -46,10 +55,8 @@ const MessageRouting: React.FC<IClientProps> = ({ mqttClient }) => {
 			<Col md="6">
 				<LightSensor {...lightSensorData} />
 			</Col>
-
-			{/* Put another sensor here */}
 			<Col md="6">
-				<LightSensor {...lightSensorData} />
+				<TemperatureSensor {...temperatureSensorData} />
 			</Col>
 		</Row>
 	);

@@ -63,3 +63,14 @@ export interface IPublishedMessage {
 	topic: string[];
 	qosOpt?: Record<string, any>;
 }
+export interface ISensorData {
+    type?: string;
+    data?: string;
+    timeStamp?: string;
+}
+
+export interface IPayload {
+    topic?: string;
+    payload?: ISensorData;
+    data?: string;
+}

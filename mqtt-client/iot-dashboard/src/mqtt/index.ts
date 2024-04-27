@@ -3,6 +3,7 @@ import { CLIENT_DEFINITION, MQTT_ROUTE_CONFIG } from './config';
 import { IPayload } from './default.interface';
 
 const { DASHBOARD } = CLIENT_DEFINITION;
+
 interface IMssgHandlerFunc {
 	(topic: string, payload: IPayload): void;
 }
