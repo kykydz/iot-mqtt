@@ -1,0 +1,26 @@
+version: '3.7'
+services:
+  # mqtt5 eclipse-mosquitto
+  mqtt5:
+    build:
+      context: mqtt-broker
+      dockerfile: Dockerfile
+    container_name: mqtt5
+    ports:
+      - '1883:1883' #default mqtt port
+      - '9001:9001' #ws port
+    restart: unless-stopped
+    command: [mosquitto, '-c', '/etc/mosquitto/mosquitto.conf']
+    networks:
+      - mqtt-net
+
+  controller:
+    depends_on:
+      - mqtt5
+    build:
+      dockerfile: controller.Dockerfile
+    container_name: controller-svc
+    restart: unless-stopped
+    networks:
+      - mqtt-net
+    # command: [node, simulated-controller.app.js]
