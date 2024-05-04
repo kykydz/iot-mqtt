@@ -45,8 +45,6 @@ export class BaseMQTTClient implements IBaseMQTTClient {
 			client: null,
 			baseClient: null,
 		};
-
-		console.log(this);
 	}
 
 	public setBaseClient(baseClient) {

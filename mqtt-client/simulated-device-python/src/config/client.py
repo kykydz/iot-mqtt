@@ -1,7 +1,8 @@
 import json
 import paho.mqtt.client as mqtt
+import os
 
-MQTT_HOST = 'localhost'
+MQTT_HOST = os.getenv('BROKER_HOST', 'localhost')
 MQTT_PORT = 1883
 MQTT_TOPIC = '/device/sensor/data'
 SENSOR_ID = 'SIMULATED-TEMPERATURE-SENSOR-1'
