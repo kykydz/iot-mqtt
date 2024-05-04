@@ -21,12 +21,10 @@ FROM node:18-alpine
 
 # Copy only the built application
 COPY --from=builder /app/build /app
+COPY --from=builder /app/mqtt-client/simulated-device-nodejs/node_modules /app/node_modules
 
 # Set working directory
 WORKDIR /app
 
-# Expose the port used by the MQTT client (adjust if needed)
-EXPOSE 1883
-
 # Define the command to run the application
-CMD [ "node", "build/src/app.js" ]
+# CMD [ "node", "build/simulated-controller.app.js" ]

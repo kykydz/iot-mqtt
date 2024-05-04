@@ -1,0 +1,9 @@
+**/node_modules
+node_modules
+**/build
+build
+
+__pycache__
+venv
+venv/
+/venv/*

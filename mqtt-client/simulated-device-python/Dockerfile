@@ -5,13 +5,13 @@ FROM python:3.12-slim
 WORKDIR /app
 
 # Salin file Python (client.py) ke dalam kontainer di direktori /app
-COPY client.py /app
+COPY src/ /app
 
 # Salin file requirement.txt ke dalam kontainer di direktori /app
-COPY requirement.txt /app
+COPY requirements.txt /app
 
 # Instal semua paket yang diperlukan yang tercantum dalam requirement.txt
-RUN pip install --no-cache-dir -r requirement.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Jalankan client.py saat kontainer diluncurkan menggunakan python3
-CMD ["python3", "client.py"]
+CMD ["python3", "simulated-sensor.app.py"]

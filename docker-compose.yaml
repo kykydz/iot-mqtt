@@ -1,0 +1,61 @@
+version: '3.7'
+services:
+  # mqtt5 eclipse-mosquitto
+  mqtt5:
+    build:
+      context: mqtt-broker
+      dockerfile: Dockerfile
+    container_name: mqtt5
+    ports:
+      - '1883:1883' #default mqtt port
+      - '9001:9001' #ws port
+    restart: unless-stopped
+    command: [mosquitto, '-c', '/etc/mosquitto/mosquitto.conf']
+  controller:
+    depends_on:
+      - mqtt5
+    environment:
+      - BROKER_HOST=mqtt5
+    build:
+      dockerfile: controller.Dockerfile
+    container_name: controller-svc
+    restart: unless-stopped
+    command: [node, simulated-controller.app.js]
+
+  light-sensor:
+    depends_on:
+      - mqtt5
+      - controller
+    environment:
+      - BROKER_HOST=mqtt5
+    build:
+      dockerfile: light.sensor.Dockerfile
+    container_name: sim-light-sensor
+    restart: unless-stopped
+    command: [node, simulated-sensor.app.js]
+
+  temp-sensor:
+    depends_on:
+      - mqtt5
+      - controller
+    environment:
+      - BROKER_HOST=mqtt5
+    build:
+      dockerfile: temperature.sensor.Dockerfile
+    container_name: sim-temp-sensor
+    restart: unless-stopped
+    command: [python3, simulated-sensor.app.py]
+
+  dashboard:
+    depends_on:
+      - mqtt5
+      - controller
+    environment:
+      - BROKER_HOST=mqtt5
+    build:
+      dockerfile: dashboard.Dockerfile
+    container_name: iot-dashboard
+    ports:
+      - '80:3000'
+    restart: unless-stopped
+    command: [serve, -s, build]

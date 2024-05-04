@@ -82,6 +82,7 @@ export const CLIENT_DEFINITION = {
 };
 
 // IMPORTANT please only copy paste from "mqtt-client/mqtt-topic-route.json"
+const BROKER_HOST = process.env.BROKER_HOST || 'localhost';
 export const MQTT_ROUTE_CONFIG = {
-	URL: 'ws://localhost:9001',
+	URL: `ws://${BROKER_HOST}:9001`,
 };

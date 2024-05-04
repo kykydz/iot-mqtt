@@ -7,7 +7,7 @@ const TemperatureSensor: React.FC<any> = (temperatureData: IPayload) => {
 	let timestamp = 'Waiting for sensor data...';
 	console.log('inside component sensor temperature');
 
-	if (temperatureData) {
+	if (temperatureData && temperatureData.value) {
 		console.log('inside if', temperatureData);
 		temperature = temperatureData.value.toString();
 		timestamp = temperatureData.timestamp
