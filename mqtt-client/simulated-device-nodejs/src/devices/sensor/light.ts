@@ -1,7 +1,7 @@
-import { MqttClient } from 'mqtt/*';
-import { IHandler, IMessage, IPayload } from '../../interface';
-import { BaseMQTTClient, IClientConfig } from '../base';
-import { CLIENT_DEFINITION } from '../../config/clients';
+import { MqttClient } from "mqtt/*";
+import { IHandler, IMessage, IPayload } from "../../interface";
+import { BaseMQTTClient, IClientConfig } from "../base";
+import { CLIENT_DEFINITION } from "../../config/clients";
 
 const { SENSOR } = CLIENT_DEFINITION;
 
@@ -19,7 +19,7 @@ export class LightSensor implements IHandler {
 	}
 
 	public async handler(): Promise<void> {
-		console.log('Starting Light Sensor Device');
+		console.log("Starting Light Sensor Device");
 		// connect to config
 		const client = await this.baseClient.createMqttClient();
 
@@ -31,7 +31,9 @@ export class LightSensor implements IHandler {
 	}
 
 	public async messageHandler(topic: string, payload: IPayload): Promise<void> {
-		console.log(`Client 1 - Received message on ${topic}: ${payload}`);
+		console.log(
+			`Client 1 - Received message on ${topic}: ${JSON.stringify(payload)}`
+		);
 	}
 
 	private async gatherSensorData(client: MqttClient): Promise<never> {
