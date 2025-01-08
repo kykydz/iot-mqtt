@@ -1,7 +1,7 @@
-import { MqttClient } from 'mqtt/*';
-import { IHandler, IMessage, IPayload } from '../interface';
-import { BaseMQTTClient, IClientConfig } from '../devices/base';
-import { CLIENT_DEFINITION } from '../config/clients';
+import { MqttClient } from "mqtt/*";
+import { IHandler, IMessage, IPayload } from "../interface";
+import { BaseMQTTClient, IClientConfig } from "../devices/base";
+import { CLIENT_DEFINITION } from "../config/clients";
 
 const { DASHBOARD, CONTROLLER } = CLIENT_DEFINITION;
 
@@ -19,7 +19,7 @@ export class Service implements IHandler {
 	}
 
 	public async handler(): Promise<void> {
-		console.log('Starting Controller');
+		console.log("Starting Controller");
 		// connect to config and create client
 		const createdClient = await this.baseClient.createMqttClient();
 
@@ -33,7 +33,7 @@ export class Service implements IHandler {
 	}
 
 	public async messageHandler(topic: string, payload: IPayload): Promise<void> {
-		console.log(`Received message on ${topic}: ${payload}`);
+		console.log(`Received message on ${topic}: ${JSON.stringify(payload)}`);
 
 		// const currentConfig = this.baseClient.getConfig();
 		let record: IPayload;

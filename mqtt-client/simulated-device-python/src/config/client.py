@@ -7,6 +7,7 @@ MQTT_PORT = 1883
 MQTT_TOPIC = '/device/sensor/data'
 SENSOR_ID = 'SIMULATED-TEMPERATURE-SENSOR-1'
 CLIENT_DEFINITION_PATH = '../client-definition.json'
+LOG_LOCATION = 'logs/published_data.log'
 
 
 def client_definition_load():

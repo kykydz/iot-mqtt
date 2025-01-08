@@ -2,8 +2,9 @@ import json
 import random
 import time
 from utils.payload_template import create_payload
+from utils.write_log import write_log
 
-from config.client import client_definition_load
+from config.client import client_definition_load, SENSOR_ID, LOG_LOCATION
 
 
 def simulate_sensor_data(client):
@@ -15,6 +16,12 @@ def simulate_sensor_data(client):
         payload = create_payload(temperature)
         for topic in mqtt_topic:
             print(topic)
-            client.publish('/device/sensor/data', json.dumps(payload))
-            print(f"Published sensor data: {payload}")
+
+            stringify_payload = json.dumps(payload)
+            client.publish(topic, stringify_payload)
+
+            log_data = f'{SENSOR_ID} - Topic is published to "{topic}": {stringify_payload}'
+            write_log(LOG_LOCATION, log_data)
+
+            print(log_data)
             time.sleep(3)
