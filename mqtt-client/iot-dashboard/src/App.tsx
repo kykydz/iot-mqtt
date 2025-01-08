@@ -1,8 +1,8 @@
-import { mqttConnect } from './mqtt';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import { mqttConnect } from "./mqtt";
+import "bootstrap/dist/css/bootstrap.min.css";
 
-import { Container, Row, Col } from 'react-bootstrap';
-import MessageRouting from './mqtt/message-routing';
+import { Container, Row, Col } from "react-bootstrap";
+import Dashboard from "./mqtt/dashboard";
 
 const mqttClient = mqttConnect();
 
@@ -16,7 +16,7 @@ function App() {
 						<br />
 					</Col>
 				</Row>
-				<MessageRouting mqttClient={mqttClient} />
+				<Dashboard mqttClient={mqttClient} />
 			</Container>
 		</div>
 	);

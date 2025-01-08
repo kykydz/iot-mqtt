@@ -52,7 +52,7 @@ export interface IClientDefinition {
 }
 
 export interface IPayload {
-	clientId: string;
+	client_id: string;
 	type: string;
 	value: number;
 	timestamp: string;
@@ -64,13 +64,12 @@ export interface IPublishedMessage {
 	qosOpt?: Record<string, any>;
 }
 export interface ISensorData {
-    type?: string;
-    data?: string;
-    timeStamp?: string;
+	type?: string;
+	data?: string;
+	timeStamp?: string;
 }
 
-export interface IPayload {
-    topic?: string;
-    payload?: ISensorData;
-    data?: string;
+export interface IMessageData {
+	lightSensorData: ISensorData | undefined;
+	temperatureSensorData: ISensorData | undefined;
 }

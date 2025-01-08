@@ -1,18 +1,16 @@
-import React from 'react';
-import { formatISODate } from '../../utils/date-formatter';
-import { IPayload } from '../../mqtt/default.interface';
+import React from "react";
+import { formatISODate } from "../../utils/date-formatter";
+import { IPayload } from "../../mqtt/default.interface";
 
 const TemperatureSensor: React.FC<any> = (temperatureData: IPayload) => {
-	let temperature = 'Waiting for sensor data...';
-	let timestamp = 'Waiting for sensor data...';
-	console.log('inside component sensor temperature');
+	let temperature = "Waiting for sensor data...";
+	let timestamp = "Waiting for sensor data...";
 
 	if (temperatureData && temperatureData.value) {
-		console.log('inside if', temperatureData);
 		temperature = temperatureData.value.toString();
 		timestamp = temperatureData.timestamp
 			? formatISODate(temperatureData.timestamp)
-			: 'Timestamp not available';
+			: "Timestamp not available";
 	}
 
 	return (
