@@ -10,9 +10,11 @@ from config.client import client_definition_load, SENSOR_ID, LOG_LOCATION
 def simulate_sensor_data(client):
     client_definition = client_definition_load()
     mqtt_topic = client_definition['SENSOR']['TEMPERATURE']['PUBLISHES']
+    min_value = client_definition['SENSOR']['TEMPERATURE']['METADATA']['SIMULATED_RANGE_OUTPUT_CELCIUS']['COLD'][0]
+    max_value = client_definition['SENSOR']['TEMPERATURE']['METADATA']['SIMULATED_RANGE_OUTPUT_CELCIUS']['HOT'][1]
 
     while True:
-        temperature = random.randint(25, 35)
+        temperature = random.randint(min_value, max_value)
         payload = create_payload(temperature)
         for topic in mqtt_topic:
             print(topic)

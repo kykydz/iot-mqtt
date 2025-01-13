@@ -27,7 +27,7 @@ const LightSensor: React.FC<any> = (sensorData: IPayload) => {
 	) {
 		// SUNSET_SUNRISE
 		lightStatus = "It's Sunset or Sunrise time! The vibe is nice to go outside";
-	} else {
+	} else if (lux >= LUX_RANGE.NIGHT[0] && lux <= LUX_RANGE.NIGHT[1]) {
 		// NIGHT
 		lightStatus = "It's night! Look like its dark outside.";
 	}

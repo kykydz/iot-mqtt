@@ -23,8 +23,6 @@ const Dashboard: React.FC<IClientProps> = ({ mqttClient }) => {
 	>(undefined);
 
 	const messageHandlerFunc = (topic: string, payload: IPayload) => {
-		console.log("receive message: ", payload);
-
 		// Filter by topic, then filter by payload.type
 		switch (topic) {
 			case CONTROLLER.OUTGOING_MSG_TOPICS.SENSOR:

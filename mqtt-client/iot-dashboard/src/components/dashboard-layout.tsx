@@ -3,6 +3,7 @@ import LightSensor from "./sensors/light";
 import TemperatureSensor from "./sensors/temperature";
 import { IMessageData } from "../mqtt/default.interface";
 import Lamp from "./actuators/lamp";
+import AirCon from "./actuators/air-con";
 
 const DashboardLayout: React.FC<IMessageData> = ({
 	lightSensorData,
@@ -23,7 +24,7 @@ const DashboardLayout: React.FC<IMessageData> = ({
 					<TemperatureSensor {...temperatureSensorData} />
 				</Col>
 				<Col md="6">
-					<TemperatureSensor {...temperatureSensorData} />
+					<AirCon {...temperatureSensorData} />
 				</Col>
 			</div>
 		</div>
