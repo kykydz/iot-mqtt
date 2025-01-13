@@ -12,7 +12,7 @@ const TemperatureSensor: React.FC<any> = (temperatureData: IPayload) => {
 		CLIENT_DEFINITION.SENSOR.TEMPERATURE.METADATA
 			.SIMULATED_RANGE_OUTPUT_CELCIUS;
 
-	if (temperatureData) {
+	if (temperatureData && temperatureData.value) {
 		temperature = temperatureData.value.toString();
 		timestamp = temperatureData.timestamp
 			? formatISODate(temperatureData.timestamp)

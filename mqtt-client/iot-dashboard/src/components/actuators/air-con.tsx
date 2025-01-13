@@ -36,11 +36,12 @@ const AirCon: React.FC<any> = (sensorData: IPayload) => {
 				<div className="row">
 					<div className="col d-flex justify-content-center">
 						<img
-							src="./fan_trans.png"
+							src="./fan_white.png"
 							alt="air-con"
 							style={{
 								maxWidth: "40%",
 								height: "auto",
+								filter: `brightness(${2 - animationSpeed})`,
 								animationDuration: `${animationSpeed}s`,
 							}}
 							className="animated-fan"
