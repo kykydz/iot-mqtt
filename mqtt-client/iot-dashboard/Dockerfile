@@ -4,16 +4,16 @@ FROM node:18-alpine AS builder
 # Set working directory
 WORKDIR /app
 
-# Copy package.json and package-lock.json (or yarn.lock)
+# Copy package files
 COPY package*.json ./
 
-# Install dependencies (in /app)
-RUN npm install --no-cache-dir
+# Install dependencies
+RUN npm install
 
-# Copy the rest of the application files
+# Copy application code
 COPY . .
 
-# Build the React application for production (replace with your build command if different)
+# Build the React application for production
 RUN npm run build
 
 # Use a smaller Node.js image for the final image
@@ -22,11 +22,14 @@ FROM node:18-alpine
 # Set working directory
 WORKDIR /app
 
-# Copy only the production build files from the builder stage
-COPY --from=builder /app/build .
+# Install serve to serve static files
+RUN npm install -g serve
 
-# Expose port (adjust if needed)
+# Copy only the production build files from the builder stage
+COPY --from=builder /app/build ./build
+
+# Expose port
 EXPOSE 3000
 
-# Start the React application (replace with your start command if different)
-CMD [ "npm", "start" ]
+# Serve the React application
+CMD ["serve", "-s", "build"]
