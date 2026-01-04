@@ -24,9 +24,9 @@ FROM node:18-alpine
 WORKDIR /app
 
 # Copy built application and dependencies
-COPY --from=builder /app/build ./build
+COPY --from=builder /app/build .
 COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/../client-definition.json ../client-definition.json
+COPY --from=builder /app/../client-definition.json client-definition.json
 
 # Run the sensor application
-CMD ["node", "build/simulated-sensor.app.js"]
+CMD ["node", "simulated-sensor.app.js"]
