@@ -41,8 +41,15 @@ const AirCon: React.FC<any> = (sensorData: IPayload) => {
 							style={{
 								maxWidth: "40%",
 								height: "auto",
-								filter: `brightness(${2 - animationSpeed})`,
-								animationDuration: `${animationSpeed}s`,
+								filter: `brightness(${
+									sensorData.value || sensorData.value === 0
+										? 2 - animationSpeed
+										: 0.5
+								})`,
+								animationDuration:
+									sensorData.value || sensorData.value === 0
+										? `${animationSpeed}s`
+										: "0s",
 							}}
 							className="animated-fan"
 						/>
